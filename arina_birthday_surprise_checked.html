@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffb6c8">
+  <title>A Birthday Surprise for Arina 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ff9aaf, #ffe0e8 52%, #e9c8ff);
+      color: #593344;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 760px);
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      box-shadow: 0 18px 55px rgba(116, 48, 83, 0.18);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b84d78;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 16px;
+      color: #e34f87;
+      font-size: clamp(2.1rem, 8vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      color: #a83e70;
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+    }
+
+    p {
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .intro-text {
+      max-width: 540px;
+      margin: 0 auto 26px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 25px;
+      background: #e94f87;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(233, 79, 135, 0.25);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    button:hover {
+      background: #ce3972;
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #7e2c55;
+      outline-offset: 4px;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      color: #8b6878;
+      font-size: 0.88rem;
+    }
+
+    #surprise {
+      display: none;
+      animation: appear 700ms ease both;
+    }
+
+    #surprise.show {
+      display: block;
+    }
+
+    .message {
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .photo-frame {
+      margin: 0;
+      padding: 9px 9px 13px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(116, 48, 83, 0.14);
+      transform: rotate(-1.5deg);
+    }
+
+    .photo-frame:nth-child(2) {
+      transform: rotate(1.5deg);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f9dce7;
+    }
+
+    .photo-frame figcaption {
+      padding-top: 9px;
+      color: #a83e70;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .music-box {
+      margin: 22px auto 0;
+      padding: 18px;
+      max-width: 480px;
+      border-radius: 18px;
+      background: #fff0f5;
+    }
+
+    .music-box p {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    .file-error {
+      margin: 12px 0;
+      padding: 14px 8px;
+      color: #9b2858;
+      background: #fff0f5;
+      border: 1px dashed #e94f87;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .floating {
+      position: fixed;
+      z-index: 1;
+      bottom: -50px;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-115vh) rotate(25deg); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px 10px;
+      }
+
+      .page {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+
+      .photo-gallery {
+        gap: 10px;
+      }
+
+      .photo-frame {
+        padding: 6px 6px 10px;
+      }
+
+      .photo-frame figcaption {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <!-- Opening page -->
+    <section id="opening">
+      <p class="eyebrow">A little something for you</p>
+      <h1>🎉 Happy Birthday, Arina! 🎂</h1>
+      <p class="intro-text">
+        Ummahhh! 💖<br>
+        I have a little surprise waiting for you.
+        Are you ready?
+      </p>
+      <button id="openButton" type="button">Open Your Surprise 🎁</button>
+      <p class="hint">Tap the button when you're ready ✨</p>
+    </section>
+
+    <!-- Surprise page: message, two photos and song -->
+    <section id="surprise" aria-live="polite">
+      <p class="eyebrow">This little page is just for you</p>
+      <h1>Happy Birthday! 💗</h1>
+
+      <div class="message">
+        <h2>Dear Arina,</h2>
+        <p>
+          Wishing you endless happiness, success, and lots of wonderful
+          memories. May all your dreams come true!
+        </p>
+        <p>
+          Life is more beautiful with people like you. Thank you for being
+          such an amazing friend. Stay just the way you are, and have the
+          happiest birthday ever!
+        </p>
+        <p><strong>I love you! ❤️</strong></p>
+      </div>
+
+      <div class="photo-gallery">
+        <figure class="photo-frame">
+          <img src="photo1.jpeg" alt="A favourite photo of Arina">
+          <figcaption>Beautiful memories 💕</figcaption>
+        </figure>
+        <figure class="photo-frame">
+          <img src="photo2.jpeg" alt="Another favourite photo of Arina">
+          <figcaption>Keep shining ✨</figcaption>
+        </figure>
+      </div>
+
+      <div class="music-box">
+        <p>🎵 Your birthday song 🎵</p>
+        <audio id="birthdaySong" controls loop preload="metadata">
+          <source src="birthday-song.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+        <p id="musicStatus" class="hint">If the song doesn't start, press Play above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Add a few floating birthday decorations.
+    const decorations = ["💗", "✨", "🎈", "💕", "⭐"];
+
+    for (let i = 0; i < 18; i++) {
+      const item = document.createElement("span");
+      item.className = "floating";
+      item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.fontSize = (18 + Math.random() * 18) + "px";
+      item.style.animationDuration = (9 + Math.random() * 9) + "s";
+      item.style.animationDelay = (-Math.random() * 15) + "s";
+      document.body.appendChild(item);
+    }
+
+    // Reveal the surprise and try to start the song after the user's tap.
+    const openButton = document.getElementById("openButton");
+    const opening = document.getElementById("opening");
+    const surprise = document.getElementById("surprise");
+    const birthdaySong = document.getElementById("birthdaySong");
+    const musicStatus = document.getElementById("musicStatus");
+
+    birthdaySong.addEventListener("error", () => {
+      musicStatus.textContent = "Couldn't load birthday-song.mp3. Check that the MP3 is beside this HTML file and that its name is exact.";
+    });
+
+    birthdaySong.addEventListener("playing", () => {
+      musicStatus.textContent = "Enjoy your birthday song! 🎶";
+    });
+
+    birthdaySong.addEventListener("pause", () => {
+      if (!birthdaySong.ended) musicStatus.textContent = "Press Play whenever you're ready for the song. 🎵";
+    });
+
+    openButton.addEventListener("click", async () => {
+      opening.style.display = "none";
+      surprise.classList.add("show");
+
+      try {
+        await birthdaySong.play();
+      } catch (error) {
+        // Browsers may block playback; the visible audio player can be started manually.
+        musicStatus.textContent = "Tap Play above to start your birthday song. 🎵";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
